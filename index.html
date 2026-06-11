@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonitoraAgro - Agrinho 2026</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f9f4; color: #333; }
+        header { background-color: #2e7d32; color: white; text-align: center; padding: 2rem; }
+        main { max-width: 800px; margin: 2rem auto; padding: 1rem; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background-color: #0288d1; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        .resultado { margin-top: 20px; padding: 15px; background-color: #e1f5fe; border-left: 5px solid #0288d1; display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MonitoraAgro</h1>
+        <p>Agro forte, futuro sustentável: equilíbrio entre produção e ambiente</p>
+    </header>
+
+    <main>
+        <h2>Simulador de Irrigação Inteligente</h2>
+        <p>Descubra quanta água você pode economizar protegendo os mananciais do nosso Paraná!</p>
+        
+        <label for="area">Tamanho da plantação (em hectares):</label><br><br>
+        <input type="number" id="area" placeholder="Ex: 5" style="padding: 8px; width: 100px;"><br><br>
+        
+        <button class="btn" onclick="calcularEconomia()">Simular Economia</button>
+
+        <div id="resultado" class="resultado">
+            <h3>Resultado da Simulação:</h3>
+            <p id="texto-resultado"></p>
+        </div>
+    </main>
+
+    <script>
+        function calcularEconomia() {
+            let area = document.getElementById('area').value;
+            if(area > 0) {
+                // Simulação simples: cada hectare economiza cerca de 20.000 litros de água/mês com gotejamento
+                let economia = area * 20000;
+                document.getElementById('texto-resultado').innerHTML = 
+                    `Utilizando a técnica de gotejamento na sua área de <strong>${area} ha</strong>, você economizará aproximadamente <strong>${economia.toLocaleString('pt-BR')} litros</strong> de água por mês!<br>Isso reduz o impacto nos lençóis freáticos da região.`;
+                document.getElementById('resultado').style.display = 'block';
+            } else {
+                alert('Por favor, digite uma área válida.');
+            }
+        }
+    </script>
+
+</body>
+</html>
